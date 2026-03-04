@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="header-content">
+        <h1 class="main-title">💼 Professional Expense Tracker</h1>
+        <p class="subtitle">Manage Expenses Across Multiple Domains</p>
+    </div>
+</header>
+
+<!-- DOMAIN SELECTION PAGE -->
+<div id="domainPage" class="page-container">
+    <div class="intro-section">
+        <h2 class="section-title">Select Your Domain</h2>
+        <p class="section-description">Choose a sector to manage and track your expenses professionally</p>
+    </div>
+
+    <div class="domain-grid">
+        <!-- EDUCATION DOMAIN -->
+        <div class="domain-card education-card" onclick="openDomain('education')">
+            <div class="card-icon">🎓</div>
+            <h3 class="card-title">Education</h3>
+            <p class="card-description">Schools • Universities • Students • Courses</p>
+            <div class="card-features">
+                <span class="feature-tag">Student Fees</span>
+                <span class="feature-tag">Teacher Salary</span>
+                <span class="feature-tag">Institution</span>
+            </div>
+            <button class="card-button education-btn">Manage Expenses</button>
+        </div>
+
+        <!-- HEALTHCARE DOMAIN -->
+        <div class="domain-card healthcare-card" onclick="openDomain('healthcare')">
+            <div class="card-icon">🏥</div>
+            <h3 class="card-title">Healthcare</h3>
+            <p class="card-description">Hospitals • Clinics • Doctors • Patients</p>
+            <div class="card-features">
+                <span class="feature-tag">Doctor Expenses</span>
+                <span class="feature-tag">Patient Care</span>
+                <span class="feature-tag">Equipment</span>
+            </div>
+            <button class="card-button healthcare-btn">Manage Expenses</button>
+        </div>
+
+        <!-- CONSTRUCTION DOMAIN -->
+        <div class="domain-card construction-card" onclick="openDomain('construction')">
+            <div class="card-icon">🏗️</div>
+            <h3 class="card-title">Construction</h3>
+            <p class="card-description">Projects • Workers • Materials • Equipment</p>
+            <div class="card-features">
+                <span class="feature-tag">Labor</span>
+                <span class="feature-tag">Materials</span>
+                <span class="feature-tag">Machinery</span>
+            </div>
+            <button class="card-button construction-btn">Manage Expenses</button>
+        </div>
+    </div>
+</div>
+
+<!-- EXPENSE MANAGEMENT PAGE -->
+<div id="expensePanel" class="page-container hidden">
+    <div class="panel-header">
+        <button class="back-button" onclick="goBack()">← Back to Domains</button>
+        <h2 id="panelTitle" class="panel-title">Expense Management</h2>
+        <div class="panel-stats">
+            <div class="stat-box">
+                <span class="stat-label">Total Items</span>
+                <span class="stat-value" id="itemCount">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Total Amount</span>
+                <span class="stat-value" id="totalAmount">$0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PERSON TYPE SELECTOR -->
+    <div class="person-selector-section">
+        <h3 class="selector-title">Select Person Type</h3>
+        <div id="personButtons" class="person-buttons">
+            <!-- Person buttons will be added here -->
+        </div>
+    </div>
+
+    <!-- EXPENSE FORM -->
+    <div class="form-section">
+        <h3 class="form-title">➕ Add New Expense</h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="expenseType">Expense Category</label>
+                <select id="expenseType"></select>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Description / Item Name</label>
+                <input type="text" id="name" placeholder="Enter description">
+            </div>
+
+            <div class="form-group">
+                <label for="units">Quantity / Units</label>
+                <input type="number" id="units" placeholder="0" min="0" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="rate">Rate / Unit Price ($)</label>
+                <input type="number" id="rate" placeholder="0.00" min="0" step="0.01">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button class="btn-primary" onclick="addExpense()">💾 Add Expense</button>
+            <button class="btn-secondary" onclick="clearForm()">🔄 Clear Form</button>
+        </div>
+    </div>
+
+    <!-- EXPENSE TABLE -->
+    <div class="table-section">
+        <h3 class="table-title">📊 Expense Records</h3>
+        <div class="table-wrapper">
+            <table class="expense-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Person Type</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Quantity</th>
+                        <th>Rate</th>
+                        <th>Total</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+        <p id="noDataMsg" class="no-data-message">No expenses added yet. Start by adding your first expense above!</p>
+    </div>
+
+    <!-- SUMMARY SECTION -->
+    <div class="summary-section">
+        <div class="summary-card total-card">
+            <div class="summary-icon">💰</div>
+            <div class="summary-content">
+                <h4>Total Expenses</h4>
+                <p class="summary-amount" id="finalTotal">$0.00</p>
+            </div>
+        </div>
+
+        <div class="summary-card average-card">
+            <div class="summary-icon">📈</div>
+            <div class="summary-content">
+                <h4>Average Cost</h4>
+                <p class="summary-amount" id="avgCost">$0.00</p>
+            </div>
+        </div>
+
+        <div class="summary-card highest-card">
+            <div class="summary-icon">🏆</div>
+            <div class="summary-content">
+                <h4>Highest Expense</h4>
+                <p class="summary-amount" id="maxCost">$0.00</p>
+            </div>
+        </div>
+
+        <div class="summary-card items-card">
+            <div class="summary-icon">📦</div>
+            <div class="summary-content">
+                <h4>Total Items</h4>
+                <p class="summary-amount" id="summaryItems">0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-section">
+        <button class="btn-success" onclick="exportData()">📥 Export Report</button>
+        <button class="btn-warning" onclick="printData()">🖨️ Print</button>
+        <button class="btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <p>&copy; 2026 Professional Expense Tracker | All Rights Reserved</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
